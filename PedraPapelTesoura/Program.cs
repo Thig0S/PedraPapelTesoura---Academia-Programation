@@ -1,6 +1,4 @@
-﻿using System.Security.Cryptography;
-
-namespace PedraPapelTesoura;
+﻿namespace PedraPapelTesoura;
 
 class Program
 {
@@ -10,87 +8,41 @@ class Program
         {
             ExibirMenu();
 
-            string? opcaoJogador = DefinirOpcaoJogador(); //arma jogador
-            string opcaoComputador = Convert.ToString(RandomNumberGenerator.GetInt32(0, 3) + 1); //arma computador
-
-            opcaoJogador = DefinirArma(opcaoJogador);
-            opcaoComputador = DefinirArma(opcaoComputador);
+            string? opcaoJogador = Jogador.DefinirOpcao(); //arma jogador
+            string opcaoComputador = Computador.DefinirOpcao(); //arma computador
 
             Console.Clear();
 
-            VerificarQuemGanhou(opcaoJogador, opcaoComputador);
+            Jogo.VerificarQuemGanhou(opcaoJogador, opcaoComputador);
 
             if (!DesejaEncerrarPrograma())
             {
                 System.Console.WriteLine("Obrigado por jogar!");
                 break;
             }
+            Console.Clear();
         }
     }
-
     static void ExibirMenu()
     {
+        Console.ForegroundColor = ConsoleColor.DarkBlue;
+
         Console.WriteLine("-------------------------");
         Console.WriteLine("---Pedra Papel Tesoura---");
         Console.WriteLine("-------------------------");
-    }
-    static string DefinirOpcaoJogador()
-    {
-        string? opcaoJogador;
-        while (true)
-        {
-            System.Console.WriteLine("Digite uma das opções abaixo: ");
-            System.Console.WriteLine("1 - Pedra");
-            System.Console.WriteLine("2 - Tesoura");
-            System.Console.WriteLine("3 - Papel");
-            System.Console.Write("Opção: ");
-            opcaoJogador = Console.ReadLine(); //cara pode n digitar nd
 
-            if (opcaoJogador == "1" || opcaoJogador == "2" || opcaoJogador == "3")
-                break;
-
-            System.Console.WriteLine("Digite uma opção valida");
-            System.Console.WriteLine("");
-        }
-        return opcaoJogador;
     }
-    static void VerificarQuemGanhou(string opcaoJogador, string opcaoComputador)
-    {
-        if (opcaoJogador == "PEDRA" && opcaoComputador == "TESOURA" || opcaoJogador == "TESOURA" && opcaoComputador == "PAPEL" || opcaoJogador == "PAPEL" && opcaoComputador == "PEDRA")
-        {
-            System.Console.WriteLine("-----------------");
-            System.Console.WriteLine("O jogador ganhou!");
-            System.Console.WriteLine($"Voce escolheu: {opcaoJogador} e o computador escolheu: {opcaoComputador}");
-            System.Console.WriteLine("-----------------");
-        }
-        else if (opcaoComputador == "PEDRA" && opcaoJogador == "TESOURA" || opcaoComputador == "TESOURA" && opcaoJogador == "PAPEL" || opcaoComputador == "PAPEL" && opcaoJogador == "PEDRA")
-        {
-            System.Console.WriteLine("-----------------");
-            System.Console.WriteLine("Computador Venceu!");
-            System.Console.WriteLine($"Voce escolheu: {opcaoJogador} e o computador escolheu: {opcaoComputador}");
-            System.Console.WriteLine("-----------------");
-
-        }
-        else
-        {
-            System.Console.WriteLine("-----------------");
-            System.Console.WriteLine("O jogo deu um empate");
-            System.Console.WriteLine($"Voce escolheu: {opcaoJogador} e o computador escolheu: {opcaoComputador}");
-            System.Console.WriteLine("-----------------");
-        }
-        ENTER();
-    }
-    static void ENTER()
+    public static void ENTER()
     {
         System.Console.WriteLine("Pressione ENTER para continuar!");
         Console.ReadLine();
         Console.Clear();
     }
-    static string DefinirArma(string s)
+    public static string DefinirArma(string opcao)
     {
         string arma;
 
-        switch (s)
+        switch (opcao)
         {
             case "1":
                 arma = "PEDRA";
